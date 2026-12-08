@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useReducer, useRef, useState } from "react";
+import { useEffect, useReducer, useState } from "react";
 
 import { API_BASE } from "@/lib/api/client";
 import type { StageEvent } from "@/lib/api/types";
@@ -25,7 +25,6 @@ export function useAnalysisEvents(analysisId: string, enabled: boolean) {
   const [stages, dispatch] = useReducer(reducer, undefined, initialStages);
   const [connected, setConnected] = useState(false);
   const [transportError, setTransportError] = useState(false);
-  const dispatchRef = useRef(dispatch);
 
   useEffect(() => {
     if (!enabled) return;
@@ -65,6 +64,7 @@ export function useAnalysisEvents(analysisId: string, enabled: boolean) {
     const source = new EventSource(
       `${API_BASE}/analyses/${encodeURIComponent(analysisId)}/events`,
     );
+    const seen = new Set<string>();
     source.onopen = () => {
       setConnected(true);
       setTransportError(false);
@@ -72,8 +72,13 @@ export function useAnalysisEvents(analysisId: string, enabled: boolean) {
     source.onmessage = (message) => {
       try {
         const event = JSON.parse(message.data) as StageEvent;
-        if (event && event.stage) dispatch({ type: "event", event });
-        if (isFinished(reduceStageEvent(initialStages(), event))) source.close();
+        if (!event || !event.stage) return;
+        dispatch({ type: "event", event });
+        if (event.status === "done") seen.add(event.stage);
+        if (event.status === "error" || seen.size >= STAGE_ORDER.length) {
+          source.close();
+          setConnected(false);
+        }
       } catch {
         /* ignore malformed frame; the stream stays open */
       }
@@ -105,7 +110,7 @@ export function useAnalysisEvents(analysisId: string, enabled: boolean) {
       setTransportError(true);
     };
     return () => source.close();
-  }, [analysisId, enabled, dispatchRef]);
+  }, [analysisId, enabled]);
 
   const finished = isFinished(stages);
   return { stages, connected, transportError, finished, mocked: MOCK_MODE };
