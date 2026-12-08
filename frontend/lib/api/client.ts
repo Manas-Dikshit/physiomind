@@ -2,7 +2,7 @@ import type { Config, Domain, FileProbe, Result, StartAnalysisResponse } from ".
 import { ResultSchema } from "../schema/result";
 
 /** Same-origin proxy defined in next.config.ts; the backend is never public. */
-const API_BASE = "/api/v1";
+export const API_BASE = "/api/v1";
 
 export class ApiError extends Error {
   status: number;
