@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PhysioMind frontend
 
-## Getting Started
+Next.js app for the PhysioMind evidence viewer. It formats, sorts and filters values
+the backend computes; it never smooths, interpolates, fills or ranks anything itself.
 
-First, run the development server:
+## Run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev          # http://localhost:3000, fixtures served by MSW
+pnpm test         # schema invariants, formatting, stage reducer, copy lint
+pnpm typecheck
+pnpm lint
+pnpm build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Data sources
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The backend has no HTTP layer yet, so the app builds against **generated fixtures**:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+cd ../backend
+python scripts/export_fixtures.py   # rewrites frontend/fixtures/
+```
 
-## Learn More
+Every probe and result there comes from running the real `probe_file` / `analyze_file`
+on synthetic files, never hand-written. `fixtures/manifest.json` indexes them and drives
+both the mock server and the demo upload buttons.
 
-To learn more about Next.js, take a look at the following resources:
+- **Fixture mode** (default in development): MSW serves `fixtures/` through the worker in
+  `public/mockServiceWorker.js`; a "Demo data" indicator is shown.
+- **Real service**: set `API_INTERNAL_URL` (full URL including `/api/v1`) and the Next
+  rewrite proxies it. Per the spec, signal data is never written to browser storage or
+  sent to third parties.
+- `NEXT_PUBLIC_MOCK=1` forces fixtures in a production build.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+See `.env.example` for all variables.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Not connected in this build
 
-## Deploy on Vercel
+Because the backend has no FastAPI/OpenAPI/SSE layer, these are typed TODOs with designed
+"not available" states, not invented output:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- live analysis stage events (the mock streams fixture-timed stages)
+- signal plots
+- the AI report and PDF export (`/report/[id]` is a placeholder page)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+When those endpoints exist, replace the mock handlers in `mocks/handlers.ts` and drop the
+corresponding TODO in `lib/api/`.
+
+## Layout
+
+```
+app/          routes: /, /[domain], /analysis/[id], /report/[id], /methods, /privacy, /about
+components/   UI by area: upload, analysis, results, evidence, ui, fx
+lib/          api client/query hooks, Zod schema, formatting, SSE reducer, store, tokens helpers
+fixtures/     backend-generated probes, results and manifest
+mocks/        MSW handlers and fixture selection
+styles/       design tokens (4px grid, evidence marks, dark/light)
+tests/        Vitest suites, including the clinical-copy and storage lints
+```
+
+The schema in `lib/schema/result.ts` mirrors `backend/physiomind/core/schema.py` and
+enforces the evidence invariants; keep the two in sync when the backend models change.
