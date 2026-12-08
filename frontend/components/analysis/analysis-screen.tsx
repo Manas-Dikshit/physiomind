@@ -4,7 +4,7 @@ import * as Tabs from "@radix-ui/react-tabs";
 import { AlertTriangle, ArrowLeft, RefreshCw, ShieldAlert, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { useDeleteAnalysis, useResult } from "@/lib/api/hooks";
 import { ApiError, IntegrityError } from "@/lib/api/client";
@@ -13,6 +13,7 @@ import { formatLabel } from "@/lib/format/probe";
 import { useAnalysisEvents } from "@/lib/sse/use-analysis-events";
 import type { AnalysisTab } from "@/lib/tabs";
 import { useEvidenceDrawer } from "@/lib/store";
+import { useOnline } from "@/lib/use-online";
 import { StageTimeline } from "./stage-timeline";
 import { Overview } from "./overview";
 import { ProvenanceDrawer } from "@/components/evidence/provenance-drawer";
@@ -26,21 +27,6 @@ import { CopyButton } from "@/components/ui/copy-button";
 import { EmptyState, Panel, Skeleton } from "@/components/ui/panel";
 import { cn } from "@/lib/cn";
 import { GlossaryTerm } from "@/components/ui/glossary-term";
-
-function useOnline() {
-  const [online, setOnline] = useState(true);
-  useEffect(() => {
-    const update = () => setOnline(navigator.onLine);
-    update();
-    window.addEventListener("online", update);
-    window.addEventListener("offline", update);
-    return () => {
-      window.removeEventListener("online", update);
-      window.removeEventListener("offline", update);
-    };
-  }, []);
-  return online;
-}
 
 const TAB_LABEL: Record<AnalysisTab, string> = {
   overview: "Overview",
