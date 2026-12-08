@@ -12,6 +12,12 @@
 
 # testing
 /coverage
+/test-results
+/playwright-report
+/blob-report
+
+# dev-only MSW worker (copied from mocks/ by `predev`)
+/public/mockServiceWorker.js
 
 # next.js
 /.next/
