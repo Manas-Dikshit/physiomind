@@ -16,6 +16,18 @@ htmlcov/
 .venv/
 venv/
 
+# Next.js / Node
+node_modules/
+.next/
+out/
+.vercel/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.env*.local
+
 # OS / editor
 .DS_Store
 Thumbs.db
