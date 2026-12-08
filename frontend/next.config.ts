@@ -1,9 +1,12 @@
 import type { NextConfig } from "next";
 
+/**
+ * The browser only ever talks to this origin. /api/v1 is proxied to the
+ * analysis service when API_INTERNAL_URL is set (see .env.example).
+ */
+const API_INTERNAL_URL = process.env.API_INTERNAL_URL;
+
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
   reactCompiler: true,
   turbopack: {
     rules: {
@@ -12,6 +15,15 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async rewrites() {
+    if (!API_INTERNAL_URL) return [];
+    return [
+      {
+        source: "/api/v1/:path*",
+        destination: `${API_INTERNAL_URL.replace(/\/$/, "")}/:path*`,
+      },
+    ];
   },
 };
 
