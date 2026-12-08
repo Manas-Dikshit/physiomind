@@ -45,6 +45,21 @@
     "findingCount": 0
   },
   {
+    "id": "cardio-insufficient",
+    "domain": "cardio",
+    "mockFile": "too-short-ecg.edf",
+    "description": "0.5 s single-lead ECG",
+    "uploadId": "up_cardio_insufficient",
+    "state": "insufficient",
+    "extensionMismatch": false,
+    "detectedFormat": "edf",
+    "declaredExtension": ".edf",
+    "analysisId": null,
+    "parameterCount": 0,
+    "unknownCount": 0,
+    "findingCount": 0
+  },
+  {
     "id": "cardio-noise",
     "domain": "cardio",
     "mockFile": "noise-ecg.edf",

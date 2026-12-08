@@ -1,0 +1,65 @@
+{
+  "upload_id": "up_cardio_insufficient",
+  "detected_format": "edf",
+  "declared_extension": ".edf",
+  "extension_mismatch": false,
+  "detected_modality": "ecg",
+  "domain_match": "ok",
+  "state": "insufficient",
+  "summary": {
+    "n_channels": 1,
+    "channel_labels": [
+      "ECG"
+    ],
+    "fs_hz": 250.0,
+    "fs_hz_by_channel": [
+      250.0
+    ],
+    "duration_s": 1.0,
+    "n_samples_per_channel": [
+      250
+    ],
+    "units": [
+      "mV"
+    ],
+    "amplitude_min": [
+      -0.020853836316472307
+    ],
+    "amplitude_max": [
+      0.027450689280537066
+    ]
+  },
+  "sufficiency": [
+    {
+      "capability": "heart_rate",
+      "supported": false,
+      "reason": "recording of 1.0 s is shorter than the 5 s needed"
+    },
+    {
+      "capability": "rr_distribution",
+      "supported": false,
+      "reason": "recording of 1.0 s is shorter than the 10 s needed"
+    },
+    {
+      "capability": "short_term_variability",
+      "supported": false,
+      "reason": "recording of 1.0 s is shorter than the 60 s needed"
+    },
+    {
+      "capability": "qt_interval",
+      "supported": false,
+      "reason": "recording of 1.0 s is shorter than the 10 s needed"
+    },
+    {
+      "capability": "frontal_axis",
+      "supported": false,
+      "reason": "needs at least two identifiable limb leads (e.g. I and aVF)"
+    },
+    {
+      "capability": "source_reconstruction_3d",
+      "supported": false,
+      "reason": "not identifiable from surface leads without a volume-conductor model"
+    }
+  ],
+  "issues": []
+}
