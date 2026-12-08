@@ -1,13 +1,22 @@
 "use client";
 
-import { type ReactNode, useEffect, useState } from "react";
-
-import { MOCK_MODE } from "@/lib/env";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MotionConfig } from "motion/react";
+import dynamic from "next/dynamic";
 import { ThemeProvider, useTheme } from "next-themes";
+import { type ReactNode, useState } from "react";
 import { Toaster } from "sonner";
+
 import { TooltipProvider } from "@/components/ui/tooltip";
+
+const MockGate = dynamic(() => import("./mock-gate").then((m) => m.MockGate), {
+  ssr: false,
+  loading: () => (
+    <div className="grid min-h-dvh place-items-center bg-base text-xs text-muted" role="status">
+      Preparing the analysis workspace…
+    </div>
+  ),
+});
 
 function makeClient() {
   return new QueryClient({
@@ -16,29 +25,6 @@ function makeClient() {
       mutations: { retry: 0 },
     },
   });
-}
-
-function MockGate({ children }: { children: ReactNode }) {
-  const [ready, setReady] = useState(!MOCK_MODE);
-  useEffect(() => {
-    if (!MOCK_MODE) return;
-    let cancelled = false;
-    import("@/mocks/browser").then(async ({ worker }) => {
-      await worker.start({ onUnhandledFrame: "bypass", quiet: true });
-      if (!cancelled) setReady(true);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-  if (!ready) {
-    return (
-      <div className="grid min-h-dvh place-items-center bg-base text-xs text-muted" role="status">
-        Preparing the analysis workspace…
-      </div>
-    );
-  }
-  return <>{children}</>;
 }
 
 function ThemedToaster() {
