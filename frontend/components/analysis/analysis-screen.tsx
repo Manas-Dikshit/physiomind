@@ -46,6 +46,7 @@ export function AnalysisScreen({ analysisId }: { analysisId: string }) {
   const openEvidence = useEvidenceDrawer((s) => s.open);
   const [tab, setTab] = useState<AnalysisTab>("overview");
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
   const result = query.data;
 
   const unknowns = result?.parameters.filter((p) => p.status === "unknown") ?? [];
@@ -61,8 +62,10 @@ export function AnalysisScreen({ analysisId }: { analysisId: string }) {
   };
 
   function handleDelete() {
+    setDeleteError(null);
     del.mutate(analysisId, {
       onSuccess: () => router.push(result ? `/${result.domain}` : "/"),
+      onError: () => setDeleteError("The analysis could not be deleted. Nothing was changed."),
     });
   }
 
@@ -72,6 +75,12 @@ export function AnalysisScreen({ analysisId }: { analysisId: string }) {
         <div role="status" className="mb-4 rounded-md border border-warn/40 bg-warn/5 px-4 py-2 text-sm text-warn">
           You are offline. The last loaded result remains readable; no new data will arrive.
         </div>
+      ) : null}
+
+      {deleteError ? (
+        <p role="alert" className="mb-4 rounded-md border border-danger/40 bg-danger/5 px-4 py-2 text-sm text-danger">
+          {deleteError}
+        </p>
       ) : null}
 
       <header className="mb-5">
@@ -217,9 +226,14 @@ export function AnalysisScreen({ analysisId }: { analysisId: string }) {
               <EmptyState
                 title="The report service is not connected in this build."
                 action={
-                  <Link href="/methods" className={buttonClass("secondary", "sm")}>
-                    How reports are validated
-                  </Link>
+                  <div className="flex flex-wrap gap-2">
+                    <Link href={`/report/${encodeURIComponent(analysisId)}`} className={buttonClass("secondary", "sm")}>
+                      Open the report placeholder
+                    </Link>
+                    <Link href="/methods" className={buttonClass("ghost", "sm")}>
+                      How reports are validated
+                    </Link>
+                  </div>
                 }
               >
                 When connected, the report resolves numbers from this validated result and cites each
