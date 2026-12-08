@@ -5,7 +5,7 @@ import { type ReactNode, useEffect, useState } from "react";
 import { MOCK_MODE } from "@/lib/env";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MotionConfig } from "motion/react";
-import { ThemeProvider } from "next-themes";
+import { ThemeProvider, useTheme } from "next-themes";
 import { Toaster } from "sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
@@ -41,6 +41,18 @@ function MockGate({ children }: { children: ReactNode }) {
   return <>{children}</>;
 }
 
+function ThemedToaster() {
+  const { resolvedTheme } = useTheme();
+  return (
+    <Toaster
+      theme={resolvedTheme === "light" ? "light" : "dark"}
+      position="bottom-right"
+      richColors
+      closeButton
+    />
+  );
+}
+
 export function Providers({ children }: { children: ReactNode }) {
   const [client] = useState(makeClient);
   return (
@@ -49,7 +61,7 @@ export function Providers({ children }: { children: ReactNode }) {
         <QueryClientProvider client={client}>
           <TooltipProvider delayDuration={200} skipDelayDuration={100}>
             <MockGate>{children}</MockGate>
-            <Toaster theme="dark" position="bottom-right" richColors closeButton />
+            <ThemedToaster />
           </TooltipProvider>
         </QueryClientProvider>
       </MotionConfig>

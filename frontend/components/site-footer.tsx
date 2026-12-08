@@ -31,8 +31,8 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-line/60">
         <p className="mx-auto max-w-6xl px-4 py-4 text-2xs text-faint sm:px-6">
-          Not a medical device. Values are signal properties with stated evidence, not diagnoses or
-          advice.
+          Not a medical device. Values are signal properties with stated evidence, not medical
+          conclusions or advice.
         </p>
       </div>
     </footer>

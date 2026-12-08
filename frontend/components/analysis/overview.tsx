@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight, ShieldCheck } from "lucide-react";
+import type { CSSProperties } from "react";
 
 import type { EvidenceStatus, Result } from "@/lib/api/types";
 import { DOMAIN_META } from "@/lib/domains";
@@ -122,7 +123,11 @@ export function Overview({
       {unknown.length ? (
         <div className="flex flex-wrap items-center gap-3 rounded-lg border border-line bg-raised/50 px-4 py-3">
           <span className="flex items-center gap-2 text-sm text-ink">
-            <span className="mark mark-unknown" style={{ ["--mark" as string]: EVIDENCE_META.unknown.varName }} aria-hidden />
+            <span
+              className="mark mark-unknown"
+              style={{ "--mark": EVIDENCE_META.unknown.varName } as CSSProperties}
+              aria-hidden
+            />
             {unknown.length} parameter{unknown.length === 1 ? "" : "s"} is Unknown
           </span>
           <span className="text-xs text-muted">
