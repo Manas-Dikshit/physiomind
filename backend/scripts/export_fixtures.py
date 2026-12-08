@@ -70,6 +70,11 @@ def build(tmp: Path):
     write_edf(p, sig, 250, ["ECG"])
     yield "cardio-minimal", "cardio", "short-ecg.edf", "6 s single-lead ECG", p, None
 
+    p = tmp / "too-short-ecg.edf"
+    sig, _ = synth_ecg(fs=250, duration=0.5, hr=72, seed=2)
+    write_edf(p, sig, 250, ["ECG"])
+    yield "cardio-insufficient", "cardio", "too-short-ecg.edf", "0.5 s single-lead ECG", p, None
+
     p = tmp / "noise-ecg.edf"
     write_edf(p, noise(fs=250, duration=30, seed=4)[0], 250, ["ECG"])
     yield "cardio-noise", "cardio", "noise-ecg.edf", "White noise, no recognisable beats", p, None

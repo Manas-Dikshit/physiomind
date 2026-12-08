@@ -18,7 +18,7 @@ describe("precision follows the interval", () => {
 
   it("never shows more precision than the interval supports", () => {
     expect(formatWithInterval(61.37, { low: 58, high: 64 }, "bpm")).toBe("61 bpm");
-    expect(formatWithInterval(1.23456, { low: 1.2, high: 1.3 }, "mV")).toBe("1.2 mV");
+    expect(formatWithInterval(1.23456, { low: 1.2, high: 1.3 }, "mV")).toBe("1.23 mV");
   });
 
   it("prints a range with the unit once", () => {

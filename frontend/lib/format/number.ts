@@ -11,7 +11,8 @@ export function joinUnit(value: string, unit: Unit): string {
 export function decimalsFromInterval(low: number, high: number): number {
   const half = Math.abs(high - low) / 2;
   if (!Number.isFinite(half) || half <= 0) return 3;
-  return Math.min(6, Math.max(0, Math.ceil(-Math.log10(half))));
+  // Epsilon absorbs float error so 10.0–10.2 stays 1 decimal, not 2.
+  return Math.min(6, Math.max(0, Math.ceil(-Math.log10(half) - 1e-9)));
 }
 
 function trimZeros(s: string): string {
