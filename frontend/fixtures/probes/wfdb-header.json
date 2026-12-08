@@ -1,0 +1,18 @@
+{
+  "upload_id": "up_wfdb_header",
+  "detected_format": "wfdb-header",
+  "declared_extension": ".hea",
+  "extension_mismatch": false,
+  "detected_modality": "unknown",
+  "domain_match": "ambiguous",
+  "state": "incomplete",
+  "summary": null,
+  "sufficiency": [],
+  "issues": [
+    {
+      "code": "wfdb_signal_file_missing",
+      "detail": "this is a WFDB header; the signal samples live in a separate file that was not supplied",
+      "severity": "error"
+    }
+  ]
+}

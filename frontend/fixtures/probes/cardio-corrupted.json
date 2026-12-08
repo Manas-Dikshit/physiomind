@@ -1,0 +1,18 @@
+{
+  "upload_id": "up_cardio_corrupted",
+  "detected_format": "edf",
+  "declared_extension": ".edf",
+  "extension_mismatch": false,
+  "detected_modality": "unknown",
+  "domain_match": "ambiguous",
+  "state": "corrupted",
+  "summary": null,
+  "sufficiency": [],
+  "issues": [
+    {
+      "code": "truncated_header",
+      "detail": "file ends inside the signal header",
+      "severity": "error"
+    }
+  ]
+}

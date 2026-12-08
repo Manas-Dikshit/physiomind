@@ -138,16 +138,16 @@
     "id": "neuro-truncated",
     "domain": "neuro",
     "mockFile": "truncated-eeg.edf",
-    "description": "EEG cut mid-recording",
+    "description": "120 s EEG cut mid-recording",
     "uploadId": "up_neuro_truncated",
-    "state": "insufficient",
+    "state": "incomplete",
     "extensionMismatch": false,
     "detectedFormat": "edf",
     "declaredExtension": ".edf",
-    "analysisId": null,
-    "parameterCount": 0,
-    "unknownCount": 0,
-    "findingCount": 0
+    "analysisId": "an_a186db7a34ee",
+    "parameterCount": 56,
+    "unknownCount": 9,
+    "findingCount": 1
   },
   {
     "id": "wrong-domain",
