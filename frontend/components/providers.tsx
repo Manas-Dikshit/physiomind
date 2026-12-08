@@ -1,6 +1,5 @@
 "use client";
 
-import { useTheme } from "next-themes";
 import { type ReactNode, useEffect, useState } from "react";
 
 import { MOCK_MODE } from "@/lib/env";
@@ -42,20 +41,10 @@ function MockGate({ children }: { children: ReactNode }) {
   return <>{children}</>;
 }
 
-function ThemeClass() {
-  const { resolvedTheme } = useTheme();
-  useEffect(() => {
-    const root = document.documentElement;
-    root.classList.toggle("light", resolvedTheme === "light");
-  }, [resolvedTheme]);
-  return null;
-}
-
 export function Providers({ children }: { children: ReactNode }) {
   const [client] = useState(makeClient);
   return (
     <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
-      <ThemeClass />
       <MotionConfig reducedMotion="user">
         <QueryClientProvider client={client}>
           <TooltipProvider delayDuration={200} skipDelayDuration={100}>
