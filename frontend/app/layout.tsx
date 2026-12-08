@@ -17,6 +17,9 @@ export const metadata: Metadata = {
     "Scientific analysis of one physiological recording: measured, estimated, hypothesised and unknown results, each with its evidence.",
 };
 
+// A per-request CSP nonce is applied in proxy.ts; nonces require dynamic HTML.
+export const dynamic = "force-dynamic";
+
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: dark)", color: "#0a1020" },
