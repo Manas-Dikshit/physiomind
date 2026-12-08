@@ -213,6 +213,26 @@
   scrollbar-color: var(--line) transparent;
 }
 
+/* One restrained background effect on the landing hero. */
+.pillar {
+  position: absolute;
+  inset: -12% 12% auto;
+  height: 78%;
+  pointer-events: none;
+  background:
+    radial-gradient(55% 60% at 50% 0%, color-mix(in srgb, var(--primary) 26%, transparent), transparent 72%),
+    conic-gradient(from 180deg at 50% 0%, transparent 0 42%,
+      color-mix(in srgb, var(--primary) 14%, transparent) 47% 53%, transparent 58% 100%);
+  filter: blur(26px);
+  opacity: 0.8;
+  animation: pillar-breathe 14s ease-in-out infinite alternate;
+}
+
+@keyframes pillar-breathe {
+  from { opacity: 0.55; transform: translateY(-6px); }
+  to { opacity: 0.9; transform: translateY(8px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
