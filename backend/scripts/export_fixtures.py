@@ -96,8 +96,11 @@ def build(tmp: Path):
     yield "neuro-noise", "neuro", "noise-eeg.edf", "Four channels of white noise", p, None
 
     p = tmp / "truncated-eeg.edf"
-    _truncate(tmp / "resting-eeg.edf", p, 256 * 5 * 2 + 5000)
-    yield "neuro-truncated", "neuro", "truncated-eeg.edf", "EEG cut mid-recording", p, None
+    src = tmp / "long-eeg.edf"
+    _eeg_edf(src, duration=120)
+    raw = src.read_bytes()
+    p.write_bytes(raw[: int(len(raw) * 0.55)])
+    yield "neuro-truncated", "neuro", "truncated-eeg.edf", "120 s EEG cut mid-recording", p, None
 
     yield "wrong-domain", "cardio", "resting-eeg.edf", "EEG analysed as cardio", tmp / "resting-eeg.edf", None
 
