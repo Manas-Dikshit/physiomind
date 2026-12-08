@@ -44,10 +44,12 @@ describe("stage reducer", () => {
     expect(isFinished(stages)).toBe(true);
   });
 
-  it("ignores unknown stages instead of inventing a row", () => {
+  it("ignores an unknown stage instead of inventing a row", () => {
     const before = initialStages();
-    const after = reduceStageEvent(before, event("report", "started"));
-    expect(after).not.toBe(before);
-    expect(after).toHaveLength(before.length);
+    const after = reduceStageEvent(before, {
+      ...event("report", "started"),
+      stage: "nonsense" as StageState["stage"],
+    });
+    expect(after).toBe(before);
   });
 });
