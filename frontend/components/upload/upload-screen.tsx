@@ -9,6 +9,7 @@ import { DOMAIN_META } from "@/lib/domains";
 import { MOCK_MODE } from "@/lib/env";
 import manifest from "@/fixtures/manifest.json";
 import { useDeleteUpload, useStartAnalysis, useUpload } from "@/lib/api/hooks";
+import { useOnline } from "@/lib/use-online";
 import { UploadZone } from "./upload-zone";
 import { ProbeView } from "./probe-view";
 import { Button } from "@/components/ui/button";
@@ -28,6 +29,7 @@ function describeError(error: unknown): string {
 export function UploadScreen({ domain }: { domain: Domain }) {
   const meta = DOMAIN_META[domain];
   const router = useRouter();
+  const online = useOnline();
   const upload = useUpload(domain);
   const start = useStartAnalysis(domain);
   const del = useDeleteUpload();
@@ -90,11 +92,13 @@ export function UploadScreen({ domain }: { domain: Domain }) {
 
   function handleDelete() {
     if (!probe) return;
+    setError(null);
     del.mutate(probe.upload_id, {
       onSuccess: () => {
         handleReset();
         router.refresh();
       },
+      onError: () => setError("The upload could not be deleted. Nothing was changed."),
     });
   }
 
@@ -109,6 +113,12 @@ export function UploadScreen({ domain }: { domain: Domain }) {
       <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Upload one recording</h1>
       <p className="mt-3 max-w-2xl text-md leading-relaxed text-muted">{meta.blurb}</p>
       <p className="mt-1 text-xs text-faint">Reads {meta.formats}.</p>
+
+      {!online ? (
+        <p role="status" className="mt-4 rounded-md border border-warn/40 bg-warn/5 px-4 py-2 text-sm text-warn">
+          You are offline. Uploading needs a connection; nothing is queued in the browser.
+        </p>
+      ) : null}
 
       <div className="mt-8 space-y-4">
         {probe ? (
