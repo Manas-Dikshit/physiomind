@@ -1,0 +1,523 @@
+{
+  "analysis_id": "an_57b2132e725a",
+  "domain": "pulmo",
+  "file": {
+    "upload_id": "up_pulmo_noise",
+    "detected_format": "text-delimited",
+    "declared_extension": ".csv",
+    "extension_mismatch": false,
+    "detected_modality": "resp",
+    "domain_match": "ok",
+    "state": "valid",
+    "summary": {
+      "n_channels": 2,
+      "channel_labels": [
+        "Flow",
+        "Volume"
+      ],
+      "fs_hz": 100.00000000000213,
+      "fs_hz_by_channel": [
+        100.00000000000213,
+        100.00000000000213
+      ],
+      "duration_s": 59.99999999999872,
+      "n_samples_per_channel": [
+        6000,
+        6000
+      ],
+      "units": [
+        "L/s",
+        "L"
+      ],
+      "amplitude_min": [
+        -3.48909,
+        -3.37013
+      ],
+      "amplitude_max": [
+        3.56731,
+        3.66945
+      ]
+    },
+    "sufficiency": [
+      {
+        "capability": "fvc_fev1",
+        "supported": true,
+        "reason": null
+      },
+      {
+        "capability": "tidal_rate",
+        "supported": true,
+        "reason": null
+      },
+      {
+        "capability": "resistance_compliance",
+        "supported": false,
+        "reason": "needs a pressure channel together with flow or volume"
+      },
+      {
+        "capability": "predicted_value_comparison",
+        "supported": false,
+        "reason": "no age, sex or height available in the file"
+      }
+    ],
+    "issues": []
+  },
+  "signal": {
+    "n_channels": 2,
+    "channel_labels": [
+      "Flow",
+      "Volume"
+    ],
+    "fs_hz": 100.00000000000213,
+    "fs_hz_by_channel": [
+      100.00000000000213,
+      100.00000000000213
+    ],
+    "duration_s": 59.99999999999872,
+    "n_samples_per_channel": [
+      6000,
+      6000
+    ],
+    "units": [
+      "L/s",
+      "L"
+    ],
+    "amplitude_min": [
+      -3.48909,
+      -3.37013
+    ],
+    "amplitude_max": [
+      3.56731,
+      3.66945
+    ]
+  },
+  "parameters": [
+    {
+      "id": "pulmo.n_channels",
+      "name": "Number of respiratory channels",
+      "value": 2.0,
+      "unit": null,
+      "status": "measured",
+      "interval": null,
+      "identifiability": "identifiable",
+      "evidence": [
+        {
+          "evidence_id": "ev_0001",
+          "algorithm": "file_header_readout",
+          "algorithm_version": "1",
+          "inputs": [
+            "Flow",
+            "Volume"
+          ],
+          "segment": null,
+          "n_observations": null,
+          "assumptions": [],
+          "code_ref": "physiomind==0.4.0"
+        }
+      ],
+      "unknown_when": [
+        "file contains no channels"
+      ],
+      "limitations": [],
+      "quality_flags": []
+    },
+    {
+      "id": "pulmo.sampling_rate",
+      "name": "Sampling frequency",
+      "value": 100.00000000000213,
+      "unit": "Hz",
+      "status": "measured",
+      "interval": null,
+      "identifiability": "identifiable",
+      "evidence": [
+        {
+          "evidence_id": "ev_0001",
+          "algorithm": "file_header_readout",
+          "algorithm_version": "1",
+          "inputs": [
+            "Flow",
+            "Volume"
+          ],
+          "segment": null,
+          "n_observations": null,
+          "assumptions": [],
+          "code_ref": "physiomind==0.4.0"
+        }
+      ],
+      "unknown_when": [
+        "no time axis or declared rate in the file"
+      ],
+      "limitations": [],
+      "quality_flags": []
+    },
+    {
+      "id": "pulmo.duration",
+      "name": "Recording duration",
+      "value": 59.99999999999872,
+      "unit": "s",
+      "status": "measured",
+      "interval": null,
+      "identifiability": "identifiable",
+      "evidence": [
+        {
+          "evidence_id": "ev_0001",
+          "algorithm": "file_header_readout",
+          "algorithm_version": "1",
+          "inputs": [
+            "Flow",
+            "Volume"
+          ],
+          "segment": null,
+          "n_observations": null,
+          "assumptions": [],
+          "code_ref": "physiomind==0.4.0"
+        }
+      ],
+      "unknown_when": [
+        "sampling rate unknown"
+      ],
+      "limitations": [],
+      "quality_flags": []
+    },
+    {
+      "id": "pulmo.missing_sample_fraction",
+      "name": "Missing or non-finite sample fraction",
+      "value": 0.0,
+      "unit": null,
+      "status": "measured",
+      "interval": null,
+      "identifiability": "identifiable",
+      "evidence": [
+        {
+          "evidence_id": "ev_0002",
+          "algorithm": "nan_scan",
+          "algorithm_version": "1",
+          "inputs": [
+            "Flow",
+            "Volume"
+          ],
+          "segment": null,
+          "n_observations": null,
+          "assumptions": [],
+          "code_ref": "physiomind==0.4.0"
+        }
+      ],
+      "unknown_when": [
+        "file unreadable"
+      ],
+      "limitations": [],
+      "quality_flags": []
+    },
+    {
+      "id": "pulmo.fvc",
+      "name": "Forced vital capacity (FVC)",
+      "value": null,
+      "unit": "L",
+      "status": "unknown",
+      "interval": null,
+      "identifiability": "weakly_constrained",
+      "evidence": [],
+      "unknown_when": [
+        "no forced manoeuvre or quasi-periodic breathing in the recording"
+      ],
+      "limitations": [
+        "Unknown in this recording: flow is not band-limited like breathing (only 21% of power below 10 Hz)"
+      ],
+      "quality_flags": []
+    },
+    {
+      "id": "pulmo.fev1",
+      "name": "FEV1",
+      "value": null,
+      "unit": "L",
+      "status": "unknown",
+      "interval": null,
+      "identifiability": "weakly_constrained",
+      "evidence": [],
+      "unknown_when": [
+        "no forced manoeuvre or quasi-periodic breathing in the recording"
+      ],
+      "limitations": [
+        "Unknown in this recording: flow is not band-limited like breathing (only 21% of power below 10 Hz)"
+      ],
+      "quality_flags": []
+    },
+    {
+      "id": "pulmo.fev1_fvc",
+      "name": "FEV1/FVC ratio",
+      "value": null,
+      "unit": null,
+      "status": "unknown",
+      "interval": null,
+      "identifiability": "weakly_constrained",
+      "evidence": [],
+      "unknown_when": [
+        "no forced manoeuvre or quasi-periodic breathing in the recording"
+      ],
+      "limitations": [
+        "Unknown in this recording: flow is not band-limited like breathing (only 21% of power below 10 Hz)"
+      ],
+      "quality_flags": []
+    },
+    {
+      "id": "pulmo.pef",
+      "name": "Peak expiratory flow",
+      "value": null,
+      "unit": "L/s",
+      "status": "unknown",
+      "interval": null,
+      "identifiability": "weakly_constrained",
+      "evidence": [],
+      "unknown_when": [
+        "no forced manoeuvre or quasi-periodic breathing in the recording"
+      ],
+      "limitations": [
+        "Unknown in this recording: flow is not band-limited like breathing (only 21% of power below 10 Hz)"
+      ],
+      "quality_flags": []
+    },
+    {
+      "id": "pulmo.pif",
+      "name": "Peak inspiratory flow",
+      "value": null,
+      "unit": "L/s",
+      "status": "unknown",
+      "interval": null,
+      "identifiability": "weakly_constrained",
+      "evidence": [],
+      "unknown_when": [
+        "no forced manoeuvre or quasi-periodic breathing in the recording"
+      ],
+      "limitations": [
+        "Unknown in this recording: flow is not band-limited like breathing (only 21% of power below 10 Hz)"
+      ],
+      "quality_flags": []
+    },
+    {
+      "id": "pulmo.respiratory_rate",
+      "name": "Respiratory rate",
+      "value": null,
+      "unit": "breaths/min",
+      "status": "unknown",
+      "interval": null,
+      "identifiability": "weakly_constrained",
+      "evidence": [],
+      "unknown_when": [
+        "no forced manoeuvre or quasi-periodic breathing in the recording"
+      ],
+      "limitations": [
+        "Unknown in this recording: flow is not band-limited like breathing (only 21% of power below 10 Hz)"
+      ],
+      "quality_flags": []
+    },
+    {
+      "id": "pulmo.tidal_volume",
+      "name": "Tidal volume",
+      "value": null,
+      "unit": "L",
+      "status": "unknown",
+      "interval": null,
+      "identifiability": "weakly_constrained",
+      "evidence": [],
+      "unknown_when": [
+        "no forced manoeuvre or quasi-periodic breathing in the recording"
+      ],
+      "limitations": [
+        "Unknown in this recording: flow is not band-limited like breathing (only 21% of power below 10 Hz)"
+      ],
+      "quality_flags": []
+    },
+    {
+      "id": "pulmo.cycle_count",
+      "name": "Respiratory cycle count",
+      "value": null,
+      "unit": "count",
+      "status": "unknown",
+      "interval": null,
+      "identifiability": "weakly_constrained",
+      "evidence": [],
+      "unknown_when": [
+        "no forced manoeuvre or quasi-periodic breathing in the recording"
+      ],
+      "limitations": [
+        "Unknown in this recording: flow is not band-limited like breathing (only 21% of power below 10 Hz)"
+      ],
+      "quality_flags": []
+    },
+    {
+      "id": "pulmo.airway_resistance",
+      "name": "Airway resistance",
+      "value": null,
+      "unit": "cmH2O/(L/s)",
+      "status": "unknown",
+      "interval": null,
+      "identifiability": "weakly_constrained",
+      "evidence": [],
+      "unknown_when": [
+        "no forced manoeuvre or quasi-periodic breathing in the recording"
+      ],
+      "limitations": [
+        "Unknown in this recording: flow is not band-limited like breathing (only 21% of power below 10 Hz)"
+      ],
+      "quality_flags": []
+    },
+    {
+      "id": "pulmo.respiratory_compliance",
+      "name": "Respiratory-system compliance",
+      "value": null,
+      "unit": "L/cmH2O",
+      "status": "unknown",
+      "interval": null,
+      "identifiability": "weakly_constrained",
+      "evidence": [],
+      "unknown_when": [
+        "no forced manoeuvre or quasi-periodic breathing in the recording"
+      ],
+      "limitations": [
+        "Unknown in this recording: flow is not band-limited like breathing (only 21% of power below 10 Hz)"
+      ],
+      "quality_flags": []
+    },
+    {
+      "id": "pulmo.percent_predicted",
+      "name": "Percent of predicted reference values",
+      "value": null,
+      "unit": null,
+      "status": "unknown",
+      "interval": null,
+      "identifiability": "weakly_constrained",
+      "evidence": [],
+      "unknown_when": [
+        "no forced manoeuvre or quasi-periodic breathing in the recording"
+      ],
+      "limitations": [
+        "Unknown in this recording: flow is not band-limited like breathing (only 21% of power below 10 Hz)"
+      ],
+      "quality_flags": []
+    },
+    {
+      "id": "pulmo.residual_volume_tlc",
+      "name": "Residual volume and total lung capacity",
+      "value": null,
+      "unit": "L",
+      "status": "unknown",
+      "interval": null,
+      "identifiability": "weakly_constrained",
+      "evidence": [],
+      "unknown_when": [
+        "no forced manoeuvre or quasi-periodic breathing in the recording"
+      ],
+      "limitations": [
+        "Unknown in this recording: flow is not band-limited like breathing (only 21% of power below 10 Hz)"
+      ],
+      "quality_flags": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "pulmo.f_no_pattern",
+      "title": "No recognisable respiratory pattern",
+      "description": "The recording shows no forced manoeuvre or quasi-periodic breathing (flow is not band-limited like breathing (only 21% of power below 10 Hz)). No respiratory parameter is reported.",
+      "status": "estimated",
+      "parameter_ids": [],
+      "evidence": [
+        {
+          "evidence_id": "ev_0003",
+          "algorithm": "breathing_pattern_check",
+          "algorithm_version": "1",
+          "inputs": [
+            "Flow",
+            "Volume"
+          ],
+          "segment": null,
+          "n_observations": null,
+          "assumptions": [
+            "breathing flow is band-limited and quasi-periodic or a sharp forced manoeuvre"
+          ],
+          "code_ref": "physiomind==0.4.0"
+        }
+      ],
+      "criteria": [
+        {
+          "criterion": "novelty",
+          "score": null,
+          "basis": "not applicable"
+        },
+        {
+          "criterion": "repeatability",
+          "score": null,
+          "basis": "not applicable"
+        },
+        {
+          "criterion": "plausibility",
+          "score": null,
+          "basis": "not applicable"
+        },
+        {
+          "criterion": "reliability",
+          "score": 0.8,
+          "basis": "absence of both patterns is measured over the whole recording"
+        },
+        {
+          "criterion": "significance",
+          "score": 0.5,
+          "basis": "domain table"
+        },
+        {
+          "criterion": "feasibility",
+          "score": null,
+          "basis": "not applicable"
+        }
+      ],
+      "alternatives": [
+        "noise or a non-respiratory signal",
+        "sensor disconnected or saturated",
+        "a very small or heavily filtered respiratory signal"
+      ],
+      "flags": [
+        "low_coverage"
+      ],
+      "priority_score": 0.6875,
+      "score_coverage": 0.4,
+      "rank": 1,
+      "rank_explanation": "Rank 1 of 1. Rests on estimation under stated assumptions. Priority 0.69 over 2 of 6 criteria (coverage 40%). Unknown, excluded neutrally: novelty, repeatability, plausibility, feasibility. Highest: reliability 0.80 (absence of both patterns is measured over the whole recording). Lowest: significance 0.50 (domain table).",
+      "is_clinical_claim": false
+    }
+  ],
+  "inverse": {
+    "recoverable": [
+      "pulmo.n_channels",
+      "pulmo.sampling_rate",
+      "pulmo.duration",
+      "pulmo.missing_sample_fraction"
+    ],
+    "weakly_constrained": [
+      "pulmo.fvc",
+      "pulmo.fev1",
+      "pulmo.fev1_fvc",
+      "pulmo.pef",
+      "pulmo.pif",
+      "pulmo.respiratory_rate",
+      "pulmo.tidal_volume",
+      "pulmo.cycle_count",
+      "pulmo.airway_resistance",
+      "pulmo.respiratory_compliance",
+      "pulmo.percent_predicted",
+      "pulmo.residual_volume_tlc"
+    ],
+    "coupled": [],
+    "unidentifiable": [],
+    "alternatives": [
+      "Reduced mid-expiratory flow can reflect airway behaviour or submaximal effort; ordinary spirometry cannot separate the two.",
+      "Apparent resistance and compliance from a pressure signal include any respiratory-muscle contribution unless ventilation was passive.",
+      "Lung volumes that remain after full expiration (residual volume, total lung capacity) are not observable from flow or exhaled volume alone."
+    ]
+  },
+  "limitations": [
+    "Flow is not band-limited like breathing (only 21% of power below 10 Hz).",
+    "No respiratory parameter is reported as estimated; they are Unknown."
+  ],
+  "engine_version": "0.4.0",
+  "seed": 0,
+  "input_sha256": "57b2132e725ae32870a91e0fb781dc63ee35f5231a71e81bc8deae1181338ace"
+}

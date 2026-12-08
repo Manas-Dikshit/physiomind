@@ -1,0 +1,18 @@
+{
+  "upload_id": "up_empty_file",
+  "detected_format": null,
+  "declared_extension": ".csv",
+  "extension_mismatch": false,
+  "detected_modality": "unknown",
+  "domain_match": "ambiguous",
+  "state": "corrupted",
+  "summary": null,
+  "sufficiency": [],
+  "issues": [
+    {
+      "code": "empty_file",
+      "detail": "the file contains no data",
+      "severity": "error"
+    }
+  ]
+}

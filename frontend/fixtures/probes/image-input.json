@@ -1,0 +1,18 @@
+{
+  "upload_id": "up_image_input",
+  "detected_format": "image/png",
+  "declared_extension": ".png",
+  "extension_mismatch": false,
+  "detected_modality": "unknown",
+  "domain_match": "ambiguous",
+  "state": "unsupported",
+  "summary": null,
+  "sufficiency": [],
+  "issues": [
+    {
+      "code": "image_input",
+      "detail": "image-based inputs (scans, screenshots, medical images) are not accepted",
+      "severity": "error"
+    }
+  ]
+}

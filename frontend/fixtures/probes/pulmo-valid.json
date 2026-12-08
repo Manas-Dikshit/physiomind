@@ -1,0 +1,61 @@
+{
+  "upload_id": "up_pulmo_valid",
+  "detected_format": "text-delimited",
+  "declared_extension": ".csv",
+  "extension_mismatch": false,
+  "detected_modality": "resp",
+  "domain_match": "ok",
+  "state": "valid",
+  "summary": {
+    "n_channels": 2,
+    "channel_labels": [
+      "Flow",
+      "Volume"
+    ],
+    "fs_hz": 100.00000000000213,
+    "fs_hz_by_channel": [
+      100.00000000000213,
+      100.00000000000213
+    ],
+    "duration_s": 22.47999999999952,
+    "n_samples_per_channel": [
+      2248,
+      2248
+    ],
+    "units": [
+      "L/s",
+      "L"
+    ],
+    "amplitude_min": [
+      -5.02146,
+      -0.0020631
+    ],
+    "amplitude_max": [
+      8.00477,
+      5.34908
+    ]
+  },
+  "sufficiency": [
+    {
+      "capability": "fvc_fev1",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "capability": "tidal_rate",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "capability": "resistance_compliance",
+      "supported": false,
+      "reason": "needs a pressure channel together with flow or volume"
+    },
+    {
+      "capability": "predicted_value_comparison",
+      "supported": false,
+      "reason": "no age, sex or height available in the file"
+    }
+  ],
+  "issues": []
+}
