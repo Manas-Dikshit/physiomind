@@ -9,6 +9,24 @@ pip install -e ".[dev]"
 pytest                      # 141 tests
 ```
 
+## Frontend (in progress)
+
+```bash
+cd frontend
+pnpm install
+pnpm dev                    # fixture mode by default in development
+pnpm test                   # schema invariants, formatting, stage reducer, copy lint
+pnpm typecheck && pnpm build
+```
+
+- The Next.js app builds against **generated fixtures**, not invented data. Regenerate them from the backend with
+  `cd backend && python scripts/export_fixtures.py`; MSW serves them in development.
+- Set `API_INTERNAL_URL` (including `/api/v1`) to proxy a real service; set `NEXT_PUBLIC_MOCK=1` to force fixtures.
+  See `frontend/.env.example`.
+- The frontend only formats, sorts and filters API values. It never smooths, interpolates, ranks or fills a gap.
+- Not connected yet because the backend has no HTTP layer: upload/analysis endpoints, SSE stage events, signal plots,
+  the AI report and PDF export. Each is a typed TODO with a designed "not available" state, never fabricated output.
+
 ## Phase 0 (done): evidence schema, ranking, probing
 - `core/schema.py`     parameter / finding / result models with enforced evidence invariants
 - `core/ranking.py`    priority queue: neutral unknowns, reliability gate, mechanical rank explanations

@@ -8,15 +8,22 @@ import { type ReactNode, useState } from "react";
 import { Toaster } from "sonner";
 
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { MOCK_MODE } from "@/lib/env";
 
-const MockGate = dynamic(() => import("./mock-gate").then((m) => m.MockGate), {
-  ssr: false,
-  loading: () => (
-    <div className="grid min-h-dvh place-items-center bg-base text-xs text-muted" role="status">
-      Preparing the analysis workspace…
-    </div>
-  ),
-});
+/**
+ * In fixture mode only, wait for the mock service worker before rendering so
+ * no request races it. Production renders without this gate and keeps SSR.
+ */
+const MockGate = MOCK_MODE
+  ? dynamic(() => import("./mock-gate").then((m) => m.MockGate), {
+      ssr: false,
+      loading: () => (
+        <div className="grid min-h-dvh place-items-center bg-base text-xs text-muted" role="status">
+          Preparing the analysis workspace…
+        </div>
+      ),
+    })
+  : null;
 
 function makeClient() {
   return new QueryClient({
@@ -46,7 +53,7 @@ export function Providers({ children }: { children: ReactNode }) {
       <MotionConfig reducedMotion="user">
         <QueryClientProvider client={client}>
           <TooltipProvider delayDuration={200} skipDelayDuration={100}>
-            <MockGate>{children}</MockGate>
+            {MockGate ? <MockGate>{children}</MockGate> : children}
             <ThemedToaster />
           </TooltipProvider>
         </QueryClientProvider>
