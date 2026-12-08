@@ -5,6 +5,7 @@ import { useState } from "react";
 
 import type { Domain, FileProbe } from "./types";
 import {
+  ApiError,
   deleteAnalysis,
   deleteUpload,
   getConfig,
@@ -57,7 +58,9 @@ export function useResult(analysisId: string) {
     queryFn: ({ signal }) => getResult(analysisId, signal),
     staleTime: 30_000,
     gcTime: 5 * 60_000,
-    retry: 1,
+    retry: (count, error) =>
+      error instanceof ApiError && error.code === "result_not_ready" && count < 20,
+    retryDelay: 1500,
   });
 }
 
