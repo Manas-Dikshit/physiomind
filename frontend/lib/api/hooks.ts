@@ -18,7 +18,7 @@ import {
 export function useConfig() {
   return useQuery({
     queryKey: ["config"],
-    queryFn: ({ signal }) => getConfig(),
+    queryFn: () => getConfig(),
     staleTime: 5 * 60_000,
   });
 }
