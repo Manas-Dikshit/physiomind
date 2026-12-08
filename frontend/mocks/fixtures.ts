@@ -4,6 +4,7 @@ import type { FileProbe, Result } from "@/lib/api/types";
 import cardioValid from "@/fixtures/probes/cardio-valid.json";
 import cardioWrongExtension from "@/fixtures/probes/cardio-wrong-extension.json";
 import cardioMinimal from "@/fixtures/probes/cardio-minimal.json";
+import cardioInsufficient from "@/fixtures/probes/cardio-insufficient.json";
 import cardioNoise from "@/fixtures/probes/cardio-noise.json";
 import cardioCorrupted from "@/fixtures/probes/cardio-corrupted.json";
 import pulmoValid from "@/fixtures/probes/pulmo-valid.json";
@@ -24,6 +25,7 @@ import pulmoValidResult from "@/fixtures/results/pulmo-valid.json";
 import pulmoNoiseResult from "@/fixtures/results/pulmo-noise.json";
 import neuroValidResult from "@/fixtures/results/neuro-valid.json";
 import neuroNoiseResult from "@/fixtures/results/neuro-noise.json";
+import neuroTruncatedResult from "@/fixtures/results/neuro-truncated.json";
 
 export interface FixtureEntry {
   id: string;
@@ -48,6 +50,7 @@ const PROBES: Record<string, unknown> = {
   "cardio-valid": cardioValid,
   "cardio-wrong-extension": cardioWrongExtension,
   "cardio-minimal": cardioMinimal,
+  "cardio-insufficient": cardioInsufficient,
   "cardio-noise": cardioNoise,
   "cardio-corrupted": cardioCorrupted,
   "pulmo-valid": pulmoValid,
@@ -70,6 +73,7 @@ const RESULTS: Record<string, unknown> = {
   "pulmo-noise": pulmoNoiseResult,
   "neuro-valid": neuroValidResult,
   "neuro-noise": neuroNoiseResult,
+  "neuro-truncated": neuroTruncatedResult,
 };
 
 export function probeFor(id: string): FileProbe | null {
