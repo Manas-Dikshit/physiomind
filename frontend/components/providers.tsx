@@ -24,7 +24,7 @@ function MockGate({ children }: { children: ReactNode }) {
     if (!MOCK_MODE) return;
     let cancelled = false;
     import("@/mocks/browser").then(async ({ worker }) => {
-      await worker.start({ onUnhandledRequest: "bypass", quiet: true });
+      await worker.start({ onUnhandledFrame: "bypass", quiet: true });
       if (!cancelled) setReady(true);
     });
     return () => {
