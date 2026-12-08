@@ -8,7 +8,6 @@ import { useEffect, useState } from "react";
 
 import { useDeleteAnalysis, useResult } from "@/lib/api/hooks";
 import { ApiError, IntegrityError } from "@/lib/api/client";
-import type { Result } from "@/lib/api/types";
 import { DOMAIN_META } from "@/lib/domains";
 import { formatLabel } from "@/lib/format/probe";
 import { useAnalysisEvents } from "@/lib/sse/use-analysis-events";
@@ -16,7 +15,6 @@ import type { AnalysisTab } from "@/lib/tabs";
 import { useEvidenceDrawer } from "@/lib/store";
 import { StageTimeline } from "./stage-timeline";
 import { Overview } from "./overview";
-import { EvidenceBadge } from "@/components/evidence/evidence-badge";
 import { ProvenanceDrawer } from "@/components/evidence/provenance-drawer";
 import { ParameterTable } from "@/components/results/parameter-table";
 import { UnknownSection } from "@/components/results/unknown-section";

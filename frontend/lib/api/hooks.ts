@@ -26,8 +26,7 @@ export function useConfig() {
 export function useProbe(uploadId: string | null, initial?: FileProbe) {
   return useQuery({
     queryKey: ["probe", uploadId],
-    queryFn: ({ signal }) =>
-      getJson<FileProbe>(`/uploads/${encodeURIComponent(uploadId!)}/probe`, signal),
+    queryFn: () => getJson<FileProbe>(`/uploads/${encodeURIComponent(uploadId!)}/probe`),
     enabled: !!uploadId,
     initialData: initial,
     staleTime: Infinity,
